@@ -1,0 +1,321 @@
+/* Importation d'une police similaire à celle utilisée sur le site (Montserrat) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* --- STYLES GÉNÉRAUX --- */
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    /* Dégradé de fond */
+    background: linear-gradient(to bottom, #4400A8 0%, #080038 100%);
+    color: #E0E0E0; 
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh;
+    flex-direction: column;
+    position: relative;
+    padding: 0;
+    box-sizing: border-box; 
+    overflow-x: hidden;
+}
+
+/* Nouveau wrapper pour centrer l'ensemble du contenu (logo + formulaire) */
+.login-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Assure que le wrapper monte un peu quand la page est plus petite que 100vh */
+    margin-bottom: 50px; 
+}
+
+/* Logo "GOLOMTBANK" (Centré) */
+.header-logo {
+    display: flex;
+    align-items: center;
+    color: #E0E0E0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 40px; 
+}
+
+.header-logo img {
+    height: 30px; 
+    margin-right: 10px;
+}
+
+/* Conteneur du formulaire */
+.container {
+    background: transparent; 
+    padding: 60px 70px; 
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    width: 380px; 
+    max-width: calc(100% - 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+}
+
+.slogan {
+    font-size: 14px;
+    font-weight: 500; 
+    margin-bottom: 50px; 
+    color: #C0C0C0; 
+    text-align: center;
+    line-height: 1.5; 
+}
+
+/* --- STYLES DES CHAMPS DE SAISIE --- */
+
+.form-group {
+    margin-bottom: 30px; 
+    text-align: left;
+    position: relative;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #C0C0C0; 
+    font-weight: 500;
+}
+
+/* Les deux inputs sont maintenant de type text */
+.form-group input[type="text"] {
+    width: calc(100% - 24px); 
+    padding: 12px; 
+    background: transparent; 
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px; 
+    color: #E0E0E0;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input[type="text"]:focus {
+    border-color: #8C52FF; 
+    box-shadow: 0 0 8px rgba(140, 82, 255, 0.4);
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.4); 
+}
+
+/* ⚠️ Style pour l'ancien bouton password-toggle retiré car l'input est maintenant type="text" */
+
+
+/* --- CHECKBOX --- */
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 45px; 
+    width: 100%;
+    justify-content: flex-start; 
+}
+
+.checkbox-group input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #8C52FF; 
+    border-radius: 4px;
+    background-color: transparent;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    flex-shrink: 0; 
+    margin-right: 10px; /* Ajout d'espace manquant entre le checkbox et le label */
+}
+
+.checkbox-group input[type="checkbox"]:checked {
+    background-color: #8C52FF; 
+    border-color: #8C52FF;
+}
+
+.checkbox-group input[type="checkbox"]:checked::after {
+    content: '✔';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 11px; 
+}
+
+.checkbox-group label {
+    font-size: 14px;
+    color: #C0C0C0;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* --- BOUTON DE CONNEXION --- */
+
+.login-button {
+    width: 100%;
+    padding: 16px; 
+    background: linear-gradient(to right, #914EFF 0%, #FF4EFF 100%); 
+    border: none;
+    border-radius: 8px; 
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 78, 255, 0.4); 
+}
+
+/* --- MESSAGE DE RETOUR (AJOUTÉ) --- */
+#formMessage {
+    width: 100%;
+    text-align: center;
+    margin-top: 15px; 
+    font-weight: 600;
+    padding: 10px;
+    min-height: 1.2em; /* Pour éviter le saut de page quand le message apparaît */
+    color: inherit; /* La couleur est gérée par le JS (red/green) */
+}
+
+
+/* --- BOUTON DE RETOUR --- */
+
+.back-button {
+    margin-top: 50px; 
+    background: rgba(0, 0, 0, 0.4); 
+    padding: 12px 25px; 
+    border-radius: 8px;
+    color: #E0E0E0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.3s ease;
+    border: none; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3); 
+}
+
+.back-button:hover {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* --- FOOTER --- */
+
+.footer {
+    position: absolute; 
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    font-size: 11px;
+    color: #707070;
+    text-align: center;
+    width: 100%;
+    background: transparent; 
+}
+
+/* ======================================= */
+/* --- MEDIA QUERIES (RÉACTIVITÉ) --- */
+/* ======================================= */
+
+/* Tablettes (768px ou moins) */
+@media (max-width: 768px) {
+    .header-logo {
+        margin-bottom: 30px;
+    }
+    .container {
+        padding: 40px; /* Diminution du padding */
+        width: 320px; 
+        max-width: calc(100% - 40px); 
+    }
+    .slogan {
+        margin-bottom: 40px;
+    }
+    .form-group {
+        margin-bottom: 25px;
+    }
+    .login-button {
+        padding: 14px;
+        font-size: 15px;
+    }
+    .back-button {
+        margin-top: 40px;
+    }
+    .footer {
+        bottom: 15px;
+    }
+}
+
+
+/* Téléphones Mobiles (480px ou moins) */
+@media (max-width: 480px) {
+    body {
+        /* Permet au contenu de s'étendre au-delà de 100vh si nécessaire */
+        min-height: auto; 
+        padding-top: 50px; 
+        padding-bottom: 40px; 
+        justify-content: flex-start;
+    }
+    
+    .login-wrapper {
+        margin-bottom: 0; /* Suppression de l'espace pour maximiser l'écran */
+    }
+
+    .header-logo {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+    .header-logo img {
+        height: 25px;
+    }
+
+    .container {
+        width: 100%; 
+        max-width: 100%; 
+        padding: 30px 20px; 
+        box-shadow: none; 
+        border-radius: 0; 
+        margin: 0; /* Assure qu'il n'y a pas de marges latérales */
+    }
+
+    .slogan {
+        font-size: 13px;
+        margin-bottom: 30px;
+    }
+
+    .form-group input[type="text"] {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .checkbox-group {
+        margin-bottom: 35px;
+    }
+
+    .back-button {
+        margin-top: 30px;
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .footer {
+        /* Rends le footer statique après le contenu */
+        position: relative; 
+        margin-top: 40px;
+        padding-bottom: 0; 
+        font-size: 10px;
+    }
+}
